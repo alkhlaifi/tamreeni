@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#23415f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>تمريني</title>
+<style>
+:root{--b:#23415f;--b2:#3e5f7f;--o:#c26a24;--g:#2f7d3a;--bg:#f3f5f8;--line:#d5dde5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#1d2b3a;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:var(--b);color:#fff;padding:10px 12px 0;box-shadow:0 2px 6px #0003}
+header h1{margin:0 0 8px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+header h1 small{font-weight:normal;font-size:13px;opacity:.85}
+.tabs{display:flex;gap:4px}
+.tabs button{flex:1;border:0;background:#ffffff22;color:#fff;padding:9px 2px;font-size:14px;border-radius:10px 10px 0 0;font-family:inherit}
+.tabs button.on{background:var(--bg);color:var(--b);font-weight:bold}
+main{padding:10px 10px 110px;max-width:640px;margin:auto}
+.card{background:#fff;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+label.f{font-size:13px;color:#55677a;display:flex;flex-direction:column;gap:3px;flex:1}
+input,textarea{font-family:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:8px;width:100%;background:#fff;color:inherit}
+input:focus,textarea:focus{outline:2px solid var(--b2);border-color:transparent}
+.grp{font-weight:bold;color:var(--b);margin:16px 4px 6px;font-size:17px;display:flex;justify-content:space-between}
+.grp span{font-size:13px;color:var(--g);font-weight:normal}
+.ex .t{display:flex;gap:8px;align-items:flex-start}
+.ex .n{background:var(--b2);color:#fff;border-radius:50%;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px}
+.ex .nm{flex:1;font-weight:600;line-height:1.35}
+.ex .alt{color:var(--o);font-size:13px;font-weight:normal}
+.eq{display:flex;gap:4px;margin:8px 0 6px}
+.eq button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px;font-family:inherit;font-size:13px;color:#55677a}
+.eq button.on{background:var(--b2);color:#fff;border-color:var(--b2)}
+.eq button.on.e2{background:var(--o);border-color:var(--o)}
+.sets{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px 6px;align-items:center}
+.sets .h{font-size:12px;color:#7a8896;text-align:center}
+.sets .s{font-size:13px;color:#55677a;white-space:nowrap}
+.sets input{text-align:center;padding:9px 4px}
+.last{font-size:12.5px;color:#55677a;margin-top:6px;background:#f6f8fa;border-radius:6px;padding:5px 7px}
+.done{border-right:4px solid var(--g)}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -2px 8px #0002;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:5}
+.btn{flex:1;border:0;border-radius:10px;padding:13px;font-family:inherit;font-size:15px;font-weight:bold;background:var(--b);color:#fff}
+.btn.sec{background:#e7edf3;color:var(--b)}
+.btn.red{background:#fbe9e7;color:#b3261e}
+.hist .it{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hist .it b{color:var(--b)}
+pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#f6f8fa;padding:8px;border-radius:8px;margin:8px 0 0}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#1d2b3a;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:20;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1}
+.muted{color:#7a8896;font-size:13px}
+.hide{display:none}
+input::placeholder,textarea::placeholder{color:#b9c3cd}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏋️ تمريني <small id="hdr"></small></h1>
+  <div class="tabs" id="tabs"></div>
+</header>
+<main id="main"></main>
+<div class="bar" id="bar"></div>
+<div class="toast" id="toast"></div>
+<script>
+const PLAN = {
+ name: "جدول رقم 3",
+ days: {
+  "1": {title:"صدر + تراي", groups:[
+    {g:"صدر", reps:[12,12,10,8], ex:[
+      ["ضغط صدر علوي هامر (Iso-Lateral Incline Press)"],
+      ["بنش مستوٍ بالبار (Bench Press)"],
+      ["ضغط صدر مائل بجهاز سميث هامر"],
+      ["فراشة هامر (Pec Deck)","فراشة Hoist Pec Fly"],
+      ["ضغط صدر هامر (Iso-Lateral Bench Press)"],
+      ["بلوفر بالدمبل على البنش","جهاز بلوفر هامر (Pullover)"]]},
+    {g:"تراي", reps:[12,12,10,8], ex:[
+      ["تراي كابل ببار قصير مستقيم (Pushdown)"],
+      ["تراي بار مستلقٍ (Skull Crusher)","جهاز مد التراي Nautilus"],
+      ["غطس على البنش (Bench Dips)"],
+      ["تراي فوق الرأس بالكابل (Overhead Cable)"]]}]},
+  "2": {title:"ظهر + باي", groups:[
+    {g:"ظهر", reps:[12,12,10,10], ex:[
+      ["سحب أمامي بالكابل بمقبض متوسط (Lat Pulldown)","سحب أمامي بمقبض ضيق"],
+      ["تجديف بالبار منحنياً (Bent-Over Row)"],
+      ["سحب علوي هامر بالأقراص (Front Lat Pulldown)"],
+      ["تجديف هامر بصدر مسنود (Iso-Lateral Row)"],
+      ["تجديف جالس بالكابل (Seated Cable Row)"],
+      ["جهاز أسفل الظهر (Lower Back)"]]},
+    {g:"باي", reps:[12,12,10,10], ex:[
+      ["بايسبس بالبار واقف (Barbell Curl)"],
+      ["بايسبس دمبل على كرسي Preacher"],
+      ["بايسبس جهاز (Preacher)","جهاز بايسبس هامر MTS"],
+      ["بايسبس دمبل بالتبادل واقف"],
+      ["الساعد بالبار جالس (Wrist Curl)","جهاز الساعد JERAI"]]}]},
+  "3": {title:"رجل + كتف", groups:[
+    {g:"رجل", reps:[12,12,10,10], ex:[
+      ["مد الساق Panatta (Leg Extension)"],
+      ["جهاز سكوات بالأقراص (Squat Machine)"],
+      ["دفع أرجل 45° بالأقراص (Leg Press)","دفع أرجل جالس Nautilus"],
+      ["ثني الساق جالس (Seated Leg Curl)"],
+      ["جهاز الورك واقف (Multi-Hip)"]]},
+    {g:"كتف", reps:[12,12,10,10], ex:[
+      ["ضغط أكتاف هامر بالأقراص (Shoulder Press)"],
+      ["ضغط أكتاف بالبار جالس (Seated Barbell Press)"],
+      ["رفرفة جانبية بالدمبل واقف","جهاز رفرفة جانبية gym80"],
+      ["سحب للوجه بالكابل (Face Pull)"],
+      ["كتف 5: جهاز بالأقراص (يُحدَّد)"]]}]}
+ }
+};
+const K = {hist:"gym3_hist", draft:"gym3_draft_", last:"gym3_lastday"};
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ toast("تعذّر الحفظ في الجوال"); } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmtD = iso => { const [y,m,d]=iso.split("-"); return (+d)+"/"+(+m)+"/"+y; };
+function toast(t){ const e=$("#toast"); e.textContent=t; e.classList.add("show"); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove("show"),1800); }
+
+let view = null, day = null;
+function nextDay(){ const l=store.get(K.last,null); return l? String(l%3+1) : "1"; }
+function hist(){ return store.get(K.hist,[]); }
+function lastSession(d){ const h=hist().filter(s=>s.day===d); return h.length? h[h.length-1] : null; }
+
+function blank(d){
+  const p=PLAN.days[d]; return {day:d, date:today(), warm:"", cardio:"", note:"",
+    ex:p.groups.map(g=>g.ex.map(()=>({eq:"1", sets:[0,1,2,3].map(()=>({r:"",w:""}))})))};
+}
+function draft(d){ return store.get(K.draft+d,null) || blank(d); }
+function saveDraft(){ store.set(K.draft+day, cur); }
+
+function tabs(){
+  const t=[["1","يوم 1"],["2","يوم 2"],["3","يوم 3"],["h","السجل"]];
+  $("#tabs").innerHTML=t.map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join("");
+}
+let cur=null;
+function go(k){ view=k; if(k!=="h"){ day=k; cur=draft(k); } tabs(); render(); window.scrollTo(0,0); }
+
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function setsTxt(sets){ return sets.filter(s=>s.r||s.w).map(s=>`${s.r||"–"}×${s.w||"–"}`).join("، "); }
+
+function render(){
+  if(view==="h") return renderHist();
+  const p=PLAN.days[day], L=lastSession(day);
+  $("#hdr").textContent = PLAN.name+" · "+p.title;
+  let h=`<div class="card row">
+    <label class="f">التاريخ<input type="date" value="${cur.date}" onchange="cur.date=this.value;saveDraft()"></label>
+    <label class="f">إحماء (د)<input inputmode="numeric" value="${esc(cur.warm)}" oninput="cur.warm=this.value;saveDraft()" placeholder="${L?esc(L.warm):'10'}"></label>
+    <label class="f">كارديو بعد (د)<input inputmode="numeric" value="${esc(cur.cardio)}" oninput="cur.cardio=this.value;saveDraft()" placeholder="${L?esc(L.cardio):'27'}"></label>
+  </div>`;
+  if(L) h+=`<div class="muted" style="margin:0 4px 4px">آخر جلسة لهذا اليوم: ${fmtD(L.date)}</div>`;
+  p.groups.forEach((g,gi)=>{
+    h+=`<div class="grp">${g.g}<span>العدات المستهدفة: ${g.reps.join(" - ")}</span></div>`;
+    g.ex.forEach((e,ei)=>{
+      const c=cur.ex[gi][ei], le=L&&L.ex[gi]&&L.ex[gi][ei];
+      const filled=c.sets.some(s=>s.r||s.w);
+      h+=`<div class="card ex ${filled?'done':''}" id="e${gi}_${ei}"><div class="t"><div class="n">${ei+1}</div><div class="nm">${esc(e[0])}${e[1]?`<div class="alt">(2) ${esc(e[1])}</div>`:""}</div></div>
+      <div class="eq"><button class="${c.eq==='1'?'on':''}" onclick="setEq(${gi},${ei},'1')">جهاز 1</button><button class="e2 ${c.eq==='2'?'on':''}" onclick="setEq(${gi},${ei},'2')">جهاز 2</button></div>
+      <div class="sets"><div></div><div class="h">عدات</div><div class="h">وزن (كجم)</div>
+      ${c.sets.map((s,si)=>{ const ls=le&&le.sets[si];
+        return `<div class="s">جولة ${si+1}</div>
+        <input inputmode="numeric" value="${esc(s.r)}" placeholder="${g.reps[si]}" oninput="setV(${gi},${ei},${si},'r',this.value)">
+        <input inputmode="decimal" value="${esc(s.w)}" placeholder="${ls&&ls.w?esc(ls.w):''}" oninput="setV(${gi},${ei},${si},'w',this.value)">`; }).join("")}
+      </div>
+      ${le&&setsTxt(le.sets)?`<div class="last">المرة الماضية (جهاز ${le.eq}): ${esc(setsTxt(le.sets))}</div>`:""}
+      </div>`;
+    });
+  });
+  h+=`<div class="card"><label class="f">ملاحظة / الإحساس<textarea rows="2" oninput="cur.note=this.value;saveDraft()" placeholder="مرتاح…">${esc(cur.note)}</textarea></label></div>`;
+  $("#main").innerHTML=h;
+  $("#bar").innerHTML=`<button class="btn sec" onclick="copyTxt(cur)">📋 نسخ للشقردي</button><button class="btn" onclick="saveSession()">💾 حفظ الجلسة</button>`;
+}
+function setEq(gi,ei,v){ cur.ex[gi][ei].eq=v; saveDraft(); render(); }
+function setV(gi,ei,si,k,v){ cur.ex[gi][ei].sets[si][k]=v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("٫","."); saveDraft();
+  const el=document.getElementById(`e${gi}_${ei}`); if(el) el.classList.toggle("done",cur.ex[gi][ei].sets.some(s=>s.r||s.w)); }
+
+function sessionText(s){
+  const p=PLAN.days[s.day]; let t=`تمرين ${PLAN.name} — يوم ${s.day} (${p.title}) — ${fmtD(s.date)}\n`;
+  p.groups.forEach((g,gi)=>{ t+=`\n${g.g}:\n`; g.ex.forEach((e,ei)=>{ const c=s.ex[gi][ei]; const x=setsTxt(c.sets);
+    t+=`${ei+1}) ${e[0]} — جهاز ${c.eq}: ${x||"لم يُسجَّل"}\n`; }); });
+  t+=`\nالكارديو: ${s.warm||"–"} + ${s.cardio||"–"}\nملاحظة: ${s.note||"–"}`;
+  return t;
+}
+function copyTxt(s){
+  const t=sessionText(s);
+  (navigator.clipboard? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast("نُسخت ✅ الصقها في محادثة الشقردي"))
+   .catch(()=>{ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy"); toast("نُسخت ✅");}catch(e){ toast("انسخها يدوياً"); } a.remove(); });
+}
+function saveSession(){
+  if(!cur.ex.some(g=>g.some(e=>e.sets.some(s=>s.r||s.w)))) return toast("لم تسجّل أي جولة بعد");
+  const h=hist(); const i=h.findIndex(s=>s.day===cur.day&&s.date===cur.date);
+  if(i>=0){ if(!confirm("توجد جلسة محفوظة لنفس اليوم والتاريخ. استبدالها؟")) return; h[i]=cur; } else h.push(cur);
+  h.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  store.set(K.hist,h); store.set(K.last,+cur.day); store.del(K.draft+cur.day);
+  toast("حُفظت الجلسة ✅"); go("h");
+}
+
+function renderHist(){
+  $("#hdr").textContent="السجل";
+  const h=hist();
+  let x=`<div class="card"><b>عدد الجلسات المحفوظة: ${h.length}</b><div class="muted">اليوم القادم حسب الدورة: يوم ${nextDay()}</div></div><div class="hist">`;
+  if(!h.length) x+=`<div class="card muted">لا توجد جلسات بعد. سجّل جلستك من تبويب اليوم ثم اضغط «حفظ الجلسة».</div>`;
+  h.slice().reverse().forEach(s=>{ const i=h.indexOf(s);
+    x+=`<div class="card"><div class="it"><div><b>يوم ${s.day}</b> · ${PLAN.days[s.day].title}<div class="muted">${fmtD(s.date)}</div></div>
+    <div class="row"><button class="btn sec" style="padding:8px 10px" onclick="tog(${i})">عرض</button><button class="btn sec" style="padding:8px 10px" onclick="copyTxt(hist()[${i}])">📋</button></div></div>
+    <pre class="hide" id="h${i}">${esc(sessionText(s))}</pre>
+    <div class="hide row" id="d${i}" style="margin-top:6px"><button class="btn sec" style="padding:8px" onclick="editS(${i})">تعديل</button><button class="btn red" style="padding:8px" onclick="delS(${i})">حذف</button></div></div>`; });
+  x+=`</div><div class="card"><b>النسخة الاحتياطية</b><div class="muted" style="margin:4px 0 8px">البيانات محفوظة في هذا الجوال فقط. احفظ نسخة احتياطية بين فترة وأخرى.</div>
+  <div class="row"><button class="btn sec" onclick="backup()">⬇️ حفظ نسخة</button><button class="btn sec" onclick="$('#imp').click()">⬆️ استرجاع نسخة</button></div>
+  <input type="file" id="imp" accept=".json,application/json" class="hide" onchange="restore(this)"></div>`;
+  $("#main").innerHTML=x; $("#bar").innerHTML=`<button class="btn" onclick="go(nextDay())">➕ جلسة يوم ${nextDay()}</button>`;
+}
+function tog(i){ $("#h"+i).classList.toggle("hide"); $("#d"+i).classList.toggle("hide"); }
+function delS(i){ if(!confirm("حذف هذه الجلسة نهائياً؟")) return; const h=hist(); h.splice(i,1); store.set(K.hist,h); renderHist(); toast("حُذفت"); }
+function editS(i){ const s=hist()[i]; store.set(K.draft+s.day, JSON.parse(JSON.stringify(s))); go(s.day); toast("عدّل ثم اضغط حفظ"); }
+function backup(){
+  const data=JSON.stringify({app:"tamreeni",v:1,hist:hist(),last:store.get(K.last,null)});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+  a.download="تمريني-نسخة-"+today()+".json"; document.body.appendChild(a); a.click(); a.remove(); toast("حُفظت النسخة في التنزيلات");
+}
+function restore(inp){
+  const f=inp.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!Array.isArray(d.hist)) throw 0;
+    if(!confirm(`استرجاع ${d.hist.length} جلسة؟ سيستبدل السجل الحالي.`)) return;
+    store.set(K.hist,d.hist); if(d.last) store.set(K.last,d.last); renderHist(); toast("تم الاسترجاع ✅"); }catch(e){ toast("الملف غير صالح"); } };
+  r.readAsText(f); inp.value="";
+}
+go(nextDay());
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
