@@ -66,40 +66,40 @@ const PLAN = {
  name: "جدول رقم 3",
  days: {
   "1": {title:"صدر + تراي", groups:[
-    {g:"صدر", reps:[12,12,10,8], ex:[
+    {g:"صدر", reps:[10,10,10], ex:[
       ["ضغط صدر علوي هامر (Iso-Lateral Incline Press)"],
       ["بنش مستوٍ بالبار (Bench Press)"],
       ["ضغط صدر مائل بجهاز سميث هامر"],
       ["فراشة هامر (Pec Deck)","فراشة Hoist Pec Fly"],
       ["ضغط صدر هامر (Iso-Lateral Bench Press)"],
       ["بلوفر بالدمبل على البنش","جهاز بلوفر هامر (Pullover)"]]},
-    {g:"تراي", reps:[12,12,10,8], ex:[
+    {g:"تراي", reps:[10,10,10], ex:[
       ["تراي كابل ببار قصير مستقيم (Pushdown)"],
       ["تراي بار مستلقٍ (Skull Crusher)","جهاز مد التراي Nautilus"],
       ["غطس على البنش (Bench Dips)"],
       ["تراي فوق الرأس بالكابل (Overhead Cable)"]]}]},
   "2": {title:"ظهر + باي", groups:[
-    {g:"ظهر", reps:[12,12,10,10], ex:[
+    {g:"ظهر", reps:[10,10,10], ex:[
       ["سحب أمامي بالكابل بمقبض متوسط (Lat Pulldown)","سحب أمامي بمقبض ضيق"],
       ["تجديف بالبار منحنياً (Bent-Over Row)"],
       ["سحب علوي هامر بالأقراص (Front Lat Pulldown)"],
       ["تجديف هامر بصدر مسنود (Iso-Lateral Row)"],
       ["تجديف جالس بالكابل (Seated Cable Row)"],
       ["جهاز أسفل الظهر (Lower Back)"]]},
-    {g:"باي", reps:[12,12,10,10], ex:[
+    {g:"باي", reps:[10,10,10], ex:[
       ["بايسبس بالبار واقف (Barbell Curl)"],
       ["بايسبس دمبل على كرسي Preacher"],
       ["بايسبس جهاز (Preacher)","جهاز بايسبس هامر MTS"],
       ["بايسبس دمبل بالتبادل واقف"],
       ["الساعد بالبار جالس (Wrist Curl)","جهاز الساعد JERAI"]]}]},
   "3": {title:"رجل + كتف", groups:[
-    {g:"رجل", reps:[12,12,10,10], ex:[
+    {g:"رجل", reps:[10,10,10], ex:[
       ["مد الساق Panatta (Leg Extension)"],
       ["جهاز سكوات بالأقراص (Squat Machine)"],
       ["دفع أرجل 45° بالأقراص (Leg Press)","دفع أرجل جالس Nautilus"],
       ["ثني الساق جالس (Seated Leg Curl)"],
       ["جهاز الورك واقف (Multi-Hip)"]]},
-    {g:"كتف", reps:[12,12,10,10], ex:[
+    {g:"كتف", reps:[10,10,10], ex:[
       ["ضغط أكتاف هامر بالأقراص (Shoulder Press)"],
       ["ضغط أكتاف بالبار جالس (Seated Barbell Press)"],
       ["رفرفة جانبية بالدمبل واقف","جهاز رفرفة جانبية gym80"],
@@ -125,7 +125,7 @@ function lastSession(d){ const h=hist().filter(s=>s.day===d); return h.length? h
 
 function blank(d){
   const p=PLAN.days[d]; return {day:d, date:today(), warm:"", cardio:"", note:"",
-    ex:p.groups.map(g=>g.ex.map(()=>({eq:"1", sets:[0,1,2,3].map(()=>({r:"",w:""}))})))};
+    ex:p.groups.map(g=>g.ex.map(()=>({eq:"1", sets:[0,1,2].map(()=>({r:"",w:""}))})))};
 }
 function draft(d){ return store.get(K.draft+d,null) || blank(d); }
 function saveDraft(){ store.set(K.draft+day, cur); }
@@ -151,14 +151,14 @@ function render(){
   </div>`;
   if(L) h+=`<div class="muted" style="margin:0 4px 4px">آخر جلسة لهذا اليوم: ${fmtD(L.date)}</div>`;
   p.groups.forEach((g,gi)=>{
-    h+=`<div class="grp">${g.g}<span>العدات المستهدفة: ${g.reps.join(" - ")}</span></div>`;
+    h+=`<div class="grp">${g.g}<span>3 جولات × 10، وارفع إلى 12</span></div>`;
     g.ex.forEach((e,ei)=>{
       const c=cur.ex[gi][ei], le=L&&L.ex[gi]&&L.ex[gi][ei];
       const filled=c.sets.some(s=>s.r||s.w);
       h+=`<div class="card ex ${filled?'done':''}" id="e${gi}_${ei}"><div class="t"><div class="n">${ei+1}</div><div class="nm">${esc(e[0])}${e[1]?`<div class="alt">(2) ${esc(e[1])}</div>`:""}</div></div>
       <div class="eq"><button class="${c.eq==='1'?'on':''}" onclick="setEq(${gi},${ei},'1')">جهاز 1</button><button class="e2 ${c.eq==='2'?'on':''}" onclick="setEq(${gi},${ei},'2')">جهاز 2</button></div>
       <div class="sets"><div></div><div class="h">عدات</div><div class="h">وزن (كجم)</div>
-      ${c.sets.map((s,si)=>{ const ls=le&&le.sets[si];
+      ${c.sets.slice(0,g.reps.length).map((s,si)=>{ const ls=le&&le.sets[si];
         return `<div class="s">جولة ${si+1}</div>
         <input inputmode="numeric" value="${esc(s.r)}" placeholder="${g.reps[si]}" oninput="setV(${gi},${ei},${si},'r',this.value)">
         <input inputmode="decimal" value="${esc(s.w)}" placeholder="${ls&&ls.w?esc(ls.w):''}" oninput="setV(${gi},${ei},${si},'w',this.value)">`; }).join("")}
