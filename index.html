@@ -151,7 +151,7 @@ function render(){
   </div>`;
   if(L) h+=`<div class="muted" style="margin:0 4px 4px">آخر جلسة لهذا اليوم: ${fmtD(L.date)}</div>`;
   p.groups.forEach((g,gi)=>{
-    h+=`<div class="grp">${g.g}<span>3 جولات × 10، وارفع إلى 12</span></div>`;
+    h+=`<div class="grp">${g.g}<span>3 جولات</span></div>`;
     g.ex.forEach((e,ei)=>{
       const c=cur.ex[gi][ei], le=L&&L.ex[gi]&&L.ex[gi][ei];
       const filled=c.sets.some(s=>s.r||s.w);
@@ -160,7 +160,7 @@ function render(){
       <div class="sets"><div></div><div class="h">عدات</div><div class="h">وزن (كجم)</div>
       ${c.sets.slice(0,g.reps.length).map((s,si)=>{ const ls=le&&le.sets[si];
         return `<div class="s">جولة ${si+1}</div>
-        <input inputmode="numeric" value="${esc(s.r)}" placeholder="${g.reps[si]}" oninput="setV(${gi},${ei},${si},'r',this.value)">
+        <input inputmode="numeric" value="${esc(s.r)}" placeholder="${ls&&ls.r?esc(ls.r):''}" oninput="setV(${gi},${ei},${si},'r',this.value)">
         <input inputmode="decimal" value="${esc(s.w)}" placeholder="${ls&&ls.w?esc(ls.w):''}" oninput="setV(${gi},${ei},${si},'w',this.value)">`; }).join("")}
       </div>
       ${le&&setsTxt(le.sets)?`<div class="last">المرة الماضية (جهاز ${le.eq}): ${esc(setsTxt(le.sets))}</div>`:""}
