@@ -147,7 +147,8 @@ function render(){
   let h=`<div class="card row">
     <label class="f">التاريخ<input type="date" value="${cur.date}" onchange="cur.date=this.value;saveDraft()"></label>
     <label class="f">إحماء (د)<input inputmode="numeric" value="${esc(cur.warm)}" oninput="cur.warm=this.value;saveDraft()" placeholder="${L?esc(L.warm):'10'}"></label>
-    <label class="f">كارديو بعد (د)<input inputmode="numeric" value="${esc(cur.cardio)}" oninput="cur.cardio=this.value;saveDraft()" placeholder="${L?esc(L.cardio):'27'}"></label>
+    <label class="f">مشي بعد (د)<input inputmode="numeric" value="${esc(cur.cardio)}" oninput="cur.cardio=this.value;saveDraft()" placeholder="${L?esc(L.cardio):'27'}"></label>
+    <label class="f">دراجة (د)<input inputmode="numeric" value="${esc(cur.bike||'')}" oninput="cur.bike=this.value;saveDraft()" placeholder="${L&&L.bike?esc(L.bike):'10'}"></label>
   </div>`;
   if(L) h+=`<div class="muted" style="margin:0 4px 4px">آخر جلسة لهذا اليوم: ${fmtD(L.date)}</div>`;
   p.groups.forEach((g,gi)=>{
@@ -179,7 +180,7 @@ function sessionText(s){
   const p=PLAN.days[s.day]; let t=`تمرين ${PLAN.name} — يوم ${s.day} (${p.title}) — ${fmtD(s.date)}\n`;
   p.groups.forEach((g,gi)=>{ t+=`\n${g.g}:\n`; g.ex.forEach((e,ei)=>{ const c=s.ex[gi][ei]; const x=setsTxt(c.sets);
     t+=`${ei+1}) ${e[0]} — جهاز ${c.eq}: ${x||"لم يُسجَّل"}\n`; }); });
-  t+=`\nالكارديو: ${s.warm||"–"} + ${s.cardio||"–"}\nملاحظة: ${s.note||"–"}`;
+  t+=`\nالكارديو: إحماء ${s.warm||"–"} + مشي ${s.cardio||"–"} + دراجة ${s.bike||"–"}\nملاحظة: ${s.note||"–"}`;
   return t;
 }
 function copyTxt(s){
