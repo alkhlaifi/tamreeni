@@ -50,6 +50,9 @@ pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#f6f8fa;p
 .toast.show{opacity:1}
 .muted{color:#7a8896;font-size:13px}
 .hide{display:none}
+.mimg{width:100%;max-height:220px;object-fit:contain;background:#f6f8fa;border-radius:8px;margin-top:8px;display:block}
+.phb{border:1px dashed var(--line);background:#fff;border-radius:8px;padding:6px;font-family:inherit;font-size:12.5px;color:#55677a;width:100%;margin-top:6px}
+.zoom{position:fixed;inset:0;background:#000d;z-index:30;display:flex;align-items:center;justify-content:center}.zoom img{max-width:96%;max-height:90%}
 input::placeholder,textarea::placeholder{color:#b9c3cd}
 </style>
 </head>
@@ -107,7 +110,8 @@ const PLAN = {
       ["هز الكتفين واقفاً جهاز هامر بالأقراص (Shrug)"]]}]}
  }
 };
-const K = {hist:"gym3_hist", draft:"gym3_draft_", last:"gym3_lastday"};
+const IMGS=['1_0_0','1_0_1','1_0_2','1_0_4','1_1_2','2_0_0','2_0_1','2_0_2','2_0_3','2_0_4','3_0_1','3_1_3','3_1_4'];
+const K = {img:"gym3_img_", hist:"gym3_hist", draft:"gym3_draft_", last:"gym3_lastday"};
 const $ = s => document.querySelector(s);
 const store = {
   get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
@@ -157,7 +161,7 @@ function render(){
       const c=cur.ex[gi][ei], le=L&&L.ex[gi]&&L.ex[gi][ei];
       const filled=c.sets.some(s=>s.r||s.w);
       h+=`<div class="card ex ${filled?'done':''}" id="e${gi}_${ei}"><div class="t"><div class="n">${ei+1}</div><div class="nm">${esc(e[0])}${e[1]?`<div class="alt">(2) ${esc(e[1])}</div>`:""}</div></div>
-      <div class="eq"><button class="${c.eq==='1'?'on':''}" onclick="setEq(${gi},${ei},'1')">جهاز 1</button><button class="e2 ${c.eq==='2'?'on':''}" onclick="setEq(${gi},${ei},'2')">جهاز 2</button></div>
+      ${(()=>{const id=`${day}_${gi}_${ei}`;const u=store.get(K.img+id,null)||(IMGS.includes(id)?`img/${id}.jpg`:null);return (u?`<img class="mimg" src="${u}" onclick="zoomI(this.src)" alt="">`:"")+`<button class="phb" onclick="pickI('${id}')">📷 ${u?"تغيير صورة الجهاز":"إضافة صورة الجهاز"}</button>`})()}<div class="eq"><button class="${c.eq==='1'?'on':''}" onclick="setEq(${gi},${ei},'1')">جهاز 1</button><button class="e2 ${c.eq==='2'?'on':''}" onclick="setEq(${gi},${ei},'2')">جهاز 2</button></div>
       <div class="sets"><div></div><div class="h">عدات</div><div class="h">وزن (كجم)</div>
       ${c.sets.slice(0,g.reps.length).map((s,si)=>{ const ls=le&&le.sets[si];
         return `<div class="s">جولة ${si+1}</div>
@@ -227,6 +231,9 @@ function restore(inp){
     store.set(K.hist,d.hist); if(d.last) store.set(K.last,d.last); renderHist(); toast("تم الاسترجاع ✅"); }catch(e){ toast("الملف غير صالح"); } };
   r.readAsText(f); inp.value="";
 }
+function zoomI(src){const d=document.createElement("div");d.className="zoom";d.innerHTML=`<img src="${src}">`;d.onclick=()=>d.remove();document.body.appendChild(d);}
+function pickI(id){const i=document.createElement("input");i.type="file";i.accept="image/*";i.capture="environment";
+ i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,480/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);store.set(K.img+id,c.toDataURL("image/jpeg",0.7));render();toast("حُفظت صورة الجهاز ✅");};im.src=r.result;};r.readAsDataURL(f);};i.click();}
 go(nextDay());
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
