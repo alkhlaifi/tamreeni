@@ -50,7 +50,7 @@ pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#f6f8fa;p
 .toast.show{opacity:1}
 .muted{color:#7a8896;font-size:13px}
 .hide{display:none}
-.mimg{width:100%;max-height:220px;object-fit:contain;background:#f6f8fa;border-radius:8px;margin-top:8px;display:block}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}.pc{display:flex;flex-direction:column}.mimg{width:100%;height:150px;object-fit:cover;background:#f6f8fa;border-radius:8px;display:block}.noimg{height:150px;border-radius:8px;background:#f6f8fa;color:#b0bac4;font-size:12px;display:flex;align-items:center;justify-content:center}
 .phb{border:1px dashed var(--line);background:#fff;border-radius:8px;padding:6px;font-family:inherit;font-size:12.5px;color:#55677a;width:100%;margin-top:6px}
 .zoom{position:fixed;inset:0;background:#000d;z-index:30;display:flex;align-items:center;justify-content:center}.zoom img{max-width:96%;max-height:90%}
 input::placeholder,textarea::placeholder{color:#b9c3cd}
@@ -161,7 +161,7 @@ function render(){
       const c=cur.ex[gi][ei], le=L&&L.ex[gi]&&L.ex[gi][ei];
       const filled=c.sets.some(s=>s.r||s.w);
       h+=`<div class="card ex ${filled?'done':''}" id="e${gi}_${ei}"><div class="t"><div class="n">${ei+1}</div><div class="nm">${esc(e[0])}${e[1]?`<div class="alt">(2) ${esc(e[1])}</div>`:""}</div></div>
-      ${(()=>{const id=`${day}_${gi}_${ei}_${c.eq}`;if(c.eq==="2"&&!e[1])return "";const u=store.get(K.img+id,null)||(IMGS.includes(id)?`img/${id}.jpg`:null);return (u?`<img class="mimg" src="${u}" onclick="zoomI(this.src)" alt="">`:"")+`<button class="phb" onclick="pickI('${id}')">📷 ${u?"تغيير صورة جهاز "+c.eq:"إضافة صورة جهاز "+c.eq}</button>`})()}<div class="eq"><button class="${c.eq==='1'?'on':''}" onclick="setEq(${gi},${ei},'1')">جهاز 1</button><button class="e2 ${c.eq==='2'?'on':''}" onclick="setEq(${gi},${ei},'2')">جهاز 2</button></div>
+      <div class="eq"><button class="${c.eq==='1'?'on':''}" onclick="setEq(${gi},${ei},'1')">جهاز 1</button><button class="e2 ${c.eq==='2'?'on':''}" onclick="setEq(${gi},${ei},'2')">جهاز 2</button></div><div class="pg">${["1","2"].map(q=>{const id=`${day}_${gi}_${ei}_${q}`;const u=store.get(K.img+id,null)||(IMGS.includes(id)?`img/${id}.jpg`:null);return `<div class="pc">${u?`<img class="mimg" src="${u}" onclick="zoomI(this.src)" alt="">`:`<div class="noimg">لا توجد صورة</div>`}<button class="phb" onclick="pickI('${id}')">📷 ${u?"تغيير":"إضافة"}</button></div>`}).join("")}</div>
       <div class="sets"><div></div><div class="h">عدات</div><div class="h">وزن (كجم)</div>
       ${c.sets.slice(0,g.reps.length).map((s,si)=>{ const ls=le&&le.sets[si];
         return `<div class="s">جولة ${si+1}</div>
