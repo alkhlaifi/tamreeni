@@ -232,7 +232,7 @@ function restore(inp){
   r.readAsText(f); inp.value="";
 }
 function zoomI(src){const d=document.createElement("div");d.className="zoom";d.innerHTML=`<img src="${src}">`;d.onclick=()=>d.remove();document.body.appendChild(d);}
-function pickI(id){const i=document.createElement("input");i.type="file";i.accept="image/*";i.capture="environment";
+function pickI(id){const i=document.createElement("input");i.type="file";i.accept="image/*";
  i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,480/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);store.set(K.img+id,c.toDataURL("image/jpeg",0.7));render();toast("حُفظت صورة الجهاز ✅");};im.src=r.result;};r.readAsDataURL(f);};i.click();}
 go(nextDay());
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
