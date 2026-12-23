@@ -132,7 +132,7 @@ function blank(d){
   const p=PLAN.days[d]; return {day:d, date:today(), warm:"", cardio:"", note:"",
     ex:p.groups.map(g=>g.ex.map(()=>({eq:"1", sets:[0,1,2].map(()=>({r:"",w:""}))})))};
 }
-function draft(d){ const b=blank(d), x=store.get(K.draft+d,null); if(!x) return b; b.ex.forEach((g,gi)=>{ x.ex[gi]=x.ex[gi]||[]; g.forEach((e,ei)=>{ if(!x.ex[gi][ei]) x.ex[gi][ei]=e; }); }); return x; }
+function draft(d){ const b=blank(d), x=store.get(K.draft+d,null); if(!x) return b; if(x.date!==today() && !x.ex.some(g=>g.some(e=>e.sets.some(t=>t.r||t.w)))) x.date=today(); b.ex.forEach((g,gi)=>{ x.ex[gi]=x.ex[gi]||[]; g.forEach((e,ei)=>{ if(!x.ex[gi][ei]) x.ex[gi][ei]=e; }); }); return x; }
 function saveDraft(){ store.set(K.draft+day, cur); }
 
 function tabs(){
